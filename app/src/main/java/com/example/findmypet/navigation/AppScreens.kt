@@ -6,4 +6,5 @@ sealed class AppScreens(val route: String){
     object ForgottenPassword: AppScreens("forgottenPassword_screen")
     object Login: AppScreens("login_screen")
     object UserRegister: AppScreens("userRegister_screen")
+    object PetRegister: AppScreens("petRegister_screen")
 }
