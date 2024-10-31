@@ -39,7 +39,7 @@ fun Splash(){
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Image(painter = painterResource(id = R.drawable.logo),
+        Image(painter = painterResource(id = R.drawable.logopng),
             contentDescription = "Logo FindMyPet",
             Modifier.size(300.dp)
         )

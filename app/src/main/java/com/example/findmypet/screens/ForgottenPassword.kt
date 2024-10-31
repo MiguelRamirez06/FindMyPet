@@ -134,7 +134,7 @@ fun ForgottenPasswordScreen(navController: NavController) {
             }
         }
         Image(
-            painter = painterResource(id = R.drawable.logo),
+            painter = painterResource(id = R.drawable.logopng),
             contentDescription = "Imagen inferior",
             modifier = Modifier
                 .size(120.dp)
