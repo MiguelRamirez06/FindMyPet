@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
@@ -14,9 +15,11 @@ import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +33,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -38,6 +43,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.findmypet.navigation.AppScreens
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ForgottenPasswordScreen(navController: NavController) {
     var email by remember { mutableStateOf("") }
@@ -98,6 +104,13 @@ fun ForgottenPasswordScreen(navController: NavController) {
                     onValueChange = { email = it },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email Icon") },
+                    singleLine = true,
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
@@ -113,6 +126,14 @@ fun ForgottenPasswordScreen(navController: NavController) {
                     onValueChange = { phone = it },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Phone, contentDescription = "Phone Icon") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
@@ -128,6 +149,14 @@ fun ForgottenPasswordScreen(navController: NavController) {
                     onValueChange = { newPassword = it },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Lock Icon") },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 24.dp)
@@ -155,7 +184,7 @@ fun ForgottenPasswordScreen(navController: NavController) {
     }
 }
 
-@Preview
+@Preview(showSystemUi = true)
 @Composable
 fun ForgottenPasswordScreenPreview() {
     val navController = rememberNavController()

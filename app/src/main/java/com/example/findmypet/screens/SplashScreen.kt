@@ -69,7 +69,7 @@ fun Splash(){
             )
             Text(
                 text = "Find My Pet",
-                color = Color(0xFF2D2772),
+                color = Color(0xFFDCBA43),
                 fontSize = 46.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 50.dp)
@@ -78,7 +78,7 @@ fun Splash(){
     }
 }
 
-@Preview
+@Preview(showSystemUi = true)
 @Composable
 fun SplashScreenPreview(){
     Splash()

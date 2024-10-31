@@ -102,7 +102,7 @@ fun MainScreen(navController: NavController) {
     }
 }
 
-@Preview
+@Preview(showSystemUi = true)
 @Composable
 fun MainScreenPreview() {
     val navController = rememberNavController()
