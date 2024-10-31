@@ -52,7 +52,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 
@@ -79,7 +81,9 @@ fun PetRegisterScreen(navController: NavController) {
     var selectedOptionRaza by remember { mutableStateOf("Selecciona") } // Opción seleccionada
 
     // Lista de opciones
-    val tipoMascoa = listOf("Gato", "Perro")
+    val tipoMascota = listOf("Gato", "Perro")
+
+    val sexo = listOf("Macho", "Hembra")
 
     val razaMascota = listOf("Chihuahua", "Pitbull","Bulldog")
     Box(
@@ -197,7 +201,7 @@ fun PetRegisterScreen(navController: NavController) {
                         expanded = expanded,
                         onDismissRequest = { expanded = false }
                     ) {
-                        tipoMascoa.forEach { option ->
+                        tipoMascota.forEach { option ->
                             DropdownMenuItem(
                                 text = { Text(option) },
                                 onClick = {
@@ -240,7 +244,80 @@ fun PetRegisterScreen(navController: NavController) {
                         expanded = expanded,
                         onDismissRequest = { expanded = false }
                     ) {
-                        tipoMascoa.forEach { option ->
+                        razaMascota.forEach { option ->
+                            DropdownMenuItem(
+                                text = { Text(option) },
+                                onClick = {
+                                    selectedOption = option // Actualiza la opción seleccionada
+                                    expanded = false // Cierra el menú
+                                }
+                            )
+                        }
+                    }
+                }
+                Text(
+                    text = "Edad",
+                    color = Color.Gray,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                TextField(
+                    value = "",
+                    onValueChange = { /* Actualizar el estado */ },
+                    placeholder = { Text("Escribe aquí...") },
+                    leadingIcon = { Icon(Icons.Default.DateRange, contentDescription = "Email Icon") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp)
+                )
+                Text(
+                    text = "Color",
+                    color = Color.Gray,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                TextField(
+                    value = "",
+                    onValueChange = { /* Actualizar el estado */ },
+                    placeholder = { Text("Escribe aquí...") },
+                    leadingIcon = { Icon(Icons.Default.Info, contentDescription = "Email Icon") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp)
+                )
+                Text(
+                    text = "Sexo",
+                    color = Color.Gray,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                // Campo que muestra la opción seleccionada
+                ExposedDropdownMenuBox(
+                    expanded = expanded,
+                    onExpandedChange = { expanded = !expanded }
+                ) {
+                    TextField(
+                        readOnly = true,
+                        value = selectedOption,
+                        onValueChange = { },
+                       // leadingIcon = { Icon(Icons.Default.Home, contentDescription = "Lock Icon") },
+                        /* trailingIcon = {
+                             Icon(
+                                 if (expanded) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown,
+                                 contentDescription = null
+                             )
+                         },*/
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { expanded = !expanded }
+                    )
+
+                    // Menú desplegable
+                    ExposedDropdownMenu(
+                        expanded = expanded,
+                        onDismissRequest = { expanded = false }
+                    ) {
+                        sexo.forEach { option ->
                             DropdownMenuItem(
                                 text = { Text(option) },
                                 onClick = {
@@ -253,22 +330,7 @@ fun PetRegisterScreen(navController: NavController) {
                 }
 
                 Text(
-                    text = "Contraseña",
-                    color = Color.Gray,
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(bottom = 4.dp)
-                )
-                TextField(
-                    value = "",
-                    onValueChange = { /* Actualizar el estado */ },
-                    placeholder = { Text("Escribe aquí...") },
-                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Lock Icon") },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 24.dp)
-                )
-                Text(
-                    text = "Foto de perfil",
+                    text = "Foto de la mascota",
                     color = Color.Gray,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(bottom = 4.dp)
@@ -312,7 +374,7 @@ fun PetRegisterScreen(navController: NavController) {
                         .fillMaxWidth()
                         .padding(vertical = 8.dp)
                 ) {
-                    Text("SIGUIENTE >", color = Color.White)
+                    Text("CREAR CUENTA", color = Color.White)
                 }
                 Box(
                     modifier = Modifier
