@@ -18,8 +18,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -36,16 +41,20 @@ import com.example.findmypet.navigation.AppScreens
 
 @Composable
 fun LoginScreen(navController: NavController) {
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
+            .clipToBounds()
     ) {
         Canvas(
             modifier = Modifier
                 .size(250.dp)
                 .align(Alignment.BottomStart)
-                .offset(x = (-80).dp, y = (120).dp)
+                .offset(x = (-80).dp, y = (160).dp)
         ) {
             drawCircle(color = Color(0xFF2D2772))
         }
@@ -53,7 +62,7 @@ fun LoginScreen(navController: NavController) {
             modifier = Modifier
                 .size(280.dp)
                 .align(Alignment.BottomCenter)
-                .offset(x = (30).dp, y = (130).dp)
+                .offset(x = (30).dp, y = (170).dp)
         ) {
             drawCircle(color = Color(0xFFDCBA43))
         }
@@ -61,17 +70,17 @@ fun LoginScreen(navController: NavController) {
             modifier = Modifier
                 .size(260.dp)
                 .align(Alignment.BottomEnd)
-                .offset(x = 90.dp, y = (150).dp)
+                .offset(x = 90.dp, y = (190).dp)
         ) {
             drawCircle(color = Color(0xFFA59EF8))
         }
         Image(
-            painter = painterResource(id = R.drawable.fingerprint),
+            painter = painterResource(id = R.drawable.ic_fingerprint),
             contentDescription = "Imagen superior",
             modifier = Modifier
-                .size(160.dp)
+                .size(140.dp)
                 .align(Alignment.TopEnd)
-                .padding(10.dp)
+                .padding(14.dp)
                 .rotate(-10f)
         )
 
@@ -86,13 +95,14 @@ fun LoginScreen(navController: NavController) {
                 text = "Bienvenido de nuevo",
                 color = Color.Black,
                 fontSize = 46.sp,
+                lineHeight = 48.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 120.dp, bottom = 32.dp)
             )
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(8.dp, shape = RoundedCornerShape(16.dp)) // Sombra y bordes redondeados
+                    .shadow(8.dp, shape = RoundedCornerShape(16.dp))
                     .background(Color.White, shape = RoundedCornerShape(16.dp))
                     .padding(16.dp)
             ) {
@@ -110,8 +120,8 @@ fun LoginScreen(navController: NavController) {
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
                 TextField(
-                    value = "",
-                    onValueChange = { /* Actualizar el estado */ },
+                    value = email,
+                    onValueChange = { email = it },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email Icon") },
                     modifier = Modifier
@@ -125,8 +135,8 @@ fun LoginScreen(navController: NavController) {
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
                 TextField(
-                    value = "",
-                    onValueChange = { /* Actualizar el estado */ },
+                    value = password,
+                    onValueChange = { password = it },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Lock Icon") },
                     modifier = Modifier

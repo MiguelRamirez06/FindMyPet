@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -34,6 +35,7 @@ fun MainScreen(navController: NavController) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
+            .clipToBounds()
     ) {
         Canvas(modifier = Modifier
             .size(900.dp)
@@ -42,7 +44,7 @@ fun MainScreen(navController: NavController) {
         }
         Canvas(modifier = Modifier
             .size(900.dp)
-            .offset(y = 500.dp)) {
+            .offset(y = 550.dp)) {
             drawCircle(color = Color(0xFF2D2772))
         }
 
@@ -62,15 +64,16 @@ fun MainScreen(navController: NavController) {
                 text = "Fácil Sencillo Rápido",
                 color = Color.Black,
                 fontSize = 48.sp,
+                lineHeight = 48.sp,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(bottom = 24.dp)
+                modifier = Modifier.padding(bottom = 20.dp)
             )
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 32.dp, top = 22.dp)
             ) {
                 Image(
-                    painter = painterResource(R.drawable.logopng),
+                    painter = painterResource(R.drawable.ic_logo),
                     contentDescription = "Logo",
                     modifier = Modifier
                         .size(300.dp)

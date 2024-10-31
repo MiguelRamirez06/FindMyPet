@@ -18,8 +18,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -35,20 +40,24 @@ import com.example.findmypet.navigation.AppScreens
 
 @Composable
 fun ForgottenPasswordScreen(navController: NavController) {
+    var email by remember { mutableStateOf("") }
+    var phone by remember { mutableStateOf("") }
+    var newPassword by remember { mutableStateOf("") }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
+            .clipToBounds()
     ) {
         Canvas(
             modifier = Modifier
                 .size(900.dp)
                 .align(Alignment.TopCenter)
-                .offset(y = (-450).dp)
+                .offset(y = (-500).dp)
         ) {
             drawCircle(color = Color(0xFFA59EF8))
         }
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -60,8 +69,9 @@ fun ForgottenPasswordScreen(navController: NavController) {
                 text = "Olvidé mi contraseña",
                 color = Color.Black,
                 fontSize = 46.sp,
+                lineHeight = 48.sp,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(top = 120.dp, bottom = 32.dp)
+                modifier = Modifier.padding(top = 70.dp, bottom = 32.dp)
             )
             Column(
                 modifier = Modifier
@@ -84,8 +94,8 @@ fun ForgottenPasswordScreen(navController: NavController) {
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
                 TextField(
-                    value = "",
-                    onValueChange = { /* Actualizar el estado */ },
+                    value = email,
+                    onValueChange = { email = it },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email Icon") },
                     modifier = Modifier
@@ -99,8 +109,8 @@ fun ForgottenPasswordScreen(navController: NavController) {
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
                 TextField(
-                    value = "",
-                    onValueChange = { /* Actualizar el estado */ },
+                    value = phone,
+                    onValueChange = { phone = it },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Phone, contentDescription = "Phone Icon") },
                     modifier = Modifier
@@ -114,8 +124,8 @@ fun ForgottenPasswordScreen(navController: NavController) {
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
                 TextField(
-                    value = "",
-                    onValueChange = { /* Actualizar el estado */ },
+                    value = newPassword,
+                    onValueChange = { newPassword = it },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Lock Icon") },
                     modifier = Modifier
@@ -134,7 +144,7 @@ fun ForgottenPasswordScreen(navController: NavController) {
             }
         }
         Image(
-            painter = painterResource(id = R.drawable.logopng),
+            painter = painterResource(id = R.drawable.ic_logo),
             contentDescription = "Imagen inferior",
             modifier = Modifier
                 .size(120.dp)

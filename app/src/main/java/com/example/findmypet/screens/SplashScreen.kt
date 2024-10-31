@@ -1,8 +1,10 @@
 package com.example.findmypet.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import com.example.findmypet.R
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -27,33 +29,56 @@ fun SplashScreen(navController: NavHostController){
     LaunchedEffect(key1 = true) {
         delay(3000)
         navController.popBackStack()
-        navController.navigate(AppScreens.Login.route)
+        navController.navigate(AppScreens.MainScreen.route)
     }
     Splash()
 }
 
 @Composable
 fun Splash(){
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color = Color.White)
     ) {
-        Image(painter = painterResource(id = R.drawable.logopng),
-            contentDescription = "Logo FindMyPet",
-            Modifier.size(300.dp)
-        )
-        Text(
-            text = "Find My Pet",
-            color = Color.Gray,
-            fontSize = 46.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(top = 50.dp)
-        )
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Image(painter = painterResource(id = R.drawable.ic_logo),
+                contentDescription = "Logo FindMyPet",
+                Modifier.size(300.dp)
+            )
+            Text(
+                text = "Find My Pet",
+                color = Color.Gray,
+                fontSize = 46.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 50.dp)
+            )
+        }
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Image(painter = painterResource(id = R.drawable.ic_logo),
+                contentDescription = "Logo FindMyPet",
+                Modifier.size(300.dp)
+            )
+            Text(
+                text = "Find My Pet",
+                color = Color(0xFF2D2772),
+                fontSize = 46.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 50.dp)
+            )
+        }
     }
 }
 
-@Preview(showBackground = true, showSystemUi = true)
+@Preview
 @Composable
 fun SplashScreenPreview(){
     Splash()
