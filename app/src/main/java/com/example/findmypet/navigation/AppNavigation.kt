@@ -8,6 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.findmypet.screens.ForgottenPasswordScreen
 import com.example.findmypet.screens.LoginScreen
+import com.example.findmypet.screens.UserRegisterScreen
 import com.example.findmypet.screens.MainScreen
 import com.example.findmypet.screens.SplashScreen
 
@@ -26,6 +27,9 @@ fun AppNavigation(){
         }
         composable(route = AppScreens.SplashScreen.route){
             SplashScreen(navController)
+        }
+        composable(route = AppScreens.UserRegister.route){
+            UserRegisterScreen(navController)
         }
     }
 }

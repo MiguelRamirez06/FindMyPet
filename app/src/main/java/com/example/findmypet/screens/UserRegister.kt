@@ -271,5 +271,3 @@ fun UserRegisterScreenPreview() {
     val navController = rememberNavController()
     UserRegisterScreen(navController)
 }
-class UserRegister {
-}
