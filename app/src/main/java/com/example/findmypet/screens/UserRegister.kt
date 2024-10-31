@@ -23,6 +23,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -46,9 +49,12 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.rememberAsyncImagePainter
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.text.input.KeyboardType
 import com.example.findmypet.navigation.AppScreens
 
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UserRegisterScreen(navController: NavController) {
     var imageUri by remember { mutableStateOf<Uri?>(null) }
@@ -67,6 +73,7 @@ fun UserRegisterScreen(navController: NavController) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
+            .clipToBounds()
     ) {
         Canvas(
             modifier = Modifier
@@ -141,6 +148,14 @@ fun UserRegisterScreen(navController: NavController) {
                     onValueChange = { /* Actualizar el estado */ },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = "Email Icon") },
+                    singleLine = true,
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
+
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
@@ -156,6 +171,14 @@ fun UserRegisterScreen(navController: NavController) {
                     onValueChange = { /* Actualizar el estado */ },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email Icon") },
+                    singleLine = true,
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
+
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
@@ -171,6 +194,13 @@ fun UserRegisterScreen(navController: NavController) {
                     onValueChange = { /* Actualizar el estado */ },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.LocationOn, contentDescription = "Email Icon") },
+                    singleLine = true,
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
@@ -186,6 +216,15 @@ fun UserRegisterScreen(navController: NavController) {
                     onValueChange = { /* Actualizar el estado */ },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Call, contentDescription = "Email Icon") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
+
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
@@ -201,11 +240,20 @@ fun UserRegisterScreen(navController: NavController) {
                     onValueChange = { /* Actualizar el estado */ },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Lock Icon") },
-                    modifier = Modifier
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
+                        modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 24.dp)
+                        .padding(bottom = 24.dp),
                 )
-                Text(
+
+                    Text(
                     text = "Foto de perfil",
                     color = Color.Gray,
                     fontSize = 14.sp,
@@ -244,7 +292,7 @@ fun UserRegisterScreen(navController: NavController) {
                     }
                 }
                 Button(
-                    onClick = { /* Acción para cambiar la contraseña */ },
+                    onClick = {  },
                     colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -265,7 +313,7 @@ fun UserRegisterScreen(navController: NavController) {
     }
 }
 
-@Preview
+@Preview(showSystemUi = true)
 @Composable
 fun UserRegisterScreenPreview() {
     val navController = rememberNavController()

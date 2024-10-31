@@ -119,7 +119,7 @@ fun PetRegisterScreen(navController: NavController) {
             painter = painterResource(id = R.drawable.fingerprint),
             contentDescription = "Imagen superior",
             modifier = Modifier
-                .size(160.dp)
+                .size(150.dp)
                 .align(Alignment.TopCenter)
                 .padding(start = 64.dp, top = 10.dp)
                 .rotate(-10f)
@@ -135,14 +135,14 @@ fun PetRegisterScreen(navController: NavController) {
             Text(
                 text = "Crear",
                 color = Color.Black,
-                fontSize = 60.sp,
+                fontSize = 50.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 10.dp,).align(Alignment.Start)
             )
             Text(
                 text = "cuenta",
                 color = Color.Black,
-                fontSize = 60.sp,
+                fontSize = 50.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 0.dp, bottom = 0.dp).align(Alignment.Start)
             )
@@ -164,9 +164,16 @@ fun PetRegisterScreen(navController: NavController) {
                     onValueChange = { /* Actualizar el estado */ },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = "Email Icon") },
+                    singleLine = true,
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 16.dp)
+                        .padding(bottom = 14.dp)
                 )
                 Text(
                     text = "Mascota",
@@ -191,6 +198,13 @@ fun PetRegisterScreen(navController: NavController) {
                                 contentDescription = null
                             )
                         },*/
+                        colors = TextFieldDefaults.textFieldColors(
+                            focusedTextColor = Color.Gray,
+                            unfocusedTextColor = Color.Gray,
+                            containerColor = Color(0xFFE9E8D6),
+                            focusedIndicatorColor = Color(0xFFDCBA43),
+                        ),
+
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { expanded = !expanded }
@@ -234,6 +248,13 @@ fun PetRegisterScreen(navController: NavController) {
                                  contentDescription = null
                              )
                          },*/
+                        colors = TextFieldDefaults.textFieldColors(
+                            focusedTextColor = Color.Gray,
+                            unfocusedTextColor = Color.Gray,
+                            containerColor = Color(0xFFE9E8D6),
+                            focusedIndicatorColor = Color(0xFFDCBA43),
+                        ),
+
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { expanded = !expanded }
@@ -266,6 +287,14 @@ fun PetRegisterScreen(navController: NavController) {
                     onValueChange = { /* Actualizar el estado */ },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.DateRange, contentDescription = "Email Icon") },
+                    singleLine = true,
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
+
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
@@ -281,6 +310,13 @@ fun PetRegisterScreen(navController: NavController) {
                     onValueChange = { /* Actualizar el estado */ },
                     placeholder = { Text("Escribe aquí...") },
                     leadingIcon = { Icon(Icons.Default.Info, contentDescription = "Email Icon") },
+                    singleLine = true,
+                    colors = TextFieldDefaults.textFieldColors(
+                        focusedTextColor = Color.Gray,
+                        unfocusedTextColor = Color.Gray,
+                        containerColor = Color(0xFFE9E8D6),
+                        focusedIndicatorColor = Color(0xFFDCBA43),
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp)
@@ -307,6 +343,13 @@ fun PetRegisterScreen(navController: NavController) {
                                  contentDescription = null
                              )
                          },*/
+                        colors = TextFieldDefaults.textFieldColors(
+                            focusedTextColor = Color.Gray,
+                            unfocusedTextColor = Color.Gray,
+                            containerColor = Color(0xFFE9E8D6),
+                            focusedIndicatorColor = Color(0xFFDCBA43),
+                        ),
+
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { expanded = !expanded }
@@ -340,8 +383,8 @@ fun PetRegisterScreen(navController: NavController) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(80.dp)
-                        .padding(bottom = 24.dp)
+                        .height(60.dp)
+                        .padding(bottom = 30.dp)
                         .clickable {
                             val intent = Intent(Intent.ACTION_PICK)
                             intent.type = "image/*"
@@ -372,24 +415,16 @@ fun PetRegisterScreen(navController: NavController) {
                     colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 8.dp)
                 ) {
                     Text("CREAR CUENTA", color = Color.White)
                 }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 16.dp),
-                    contentAlignment = Alignment.Center
-                ) {
 
-                }
             }
         }
     }
 }
 
-@Preview
+@Preview(showSystemUi = true)
 @Composable
 fun PetRegisterScreenPreview() {
     val navController = rememberNavController()

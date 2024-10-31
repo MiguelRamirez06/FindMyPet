@@ -87,7 +87,7 @@ fun MainScreen(navController: NavController) {
                 Text("Iniciar Sesión", color = Color.White)
             }
             Button(
-                onClick = { /* Acción de crear cuenta */ },
+                onClick = { navController.navigate(route = AppScreens.UserRegister.route) },
                 colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
                 modifier = Modifier
                     .fillMaxWidth()
