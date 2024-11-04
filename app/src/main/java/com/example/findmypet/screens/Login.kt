@@ -163,7 +163,7 @@ fun LoginScreen(navController: NavController) {
                         .padding(bottom = 24.dp)
                 )
                 Button(
-                    onClick = { /* Acción para cambiar la contraseña */ },
+                    onClick = { navController.navigate(route = AppScreens.FeedScreen.route) },
                     colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
                     modifier = Modifier
                         .fillMaxWidth()
