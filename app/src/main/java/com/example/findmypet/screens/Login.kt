@@ -41,12 +41,30 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.findmypet.navigation.AppScreens
+import com.example.findmypet.network.NetworkUtils.httpClient
+import com.example.findmypet.network.models.ApiResponse
+import com.example.findmypet.network.models.User
+import io.ktor.client.call.body
+import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(navController: NavController) {
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("jairo.axel.jaga@gmail.com") }
+    var password by remember { mutableStateOf("12345") }
+    var userList by remember { mutableStateOf<List<User>>(emptyList()) }
+    var successResponse by remember { mutableStateOf(false) }
+    var response by remember { mutableStateOf("") }
+    var colorText by remember { mutableStateOf(Color.Gray) }
 
     Box(
         modifier = Modifier
@@ -162,8 +180,20 @@ fun LoginScreen(navController: NavController) {
                         .fillMaxWidth()
                         .padding(bottom = 24.dp)
                 )
+                Text(
+                    text = "$response",
+                    color = colorText,
+                    fontSize = 16.sp,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
                 Button(
-                    onClick = { /* Acción para cambiar la contraseña */ },
+                    onClick = {
+                        getUser(email, password) { success, message, color ->
+                            successResponse = success
+                            response = message
+                            colorText = color
+                        }
+                    },
                     colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -190,10 +220,38 @@ fun LoginScreen(navController: NavController) {
     }
 }
 
-
 @Preview(showSystemUi = true)
 @Composable
 fun LoginScreenPreview() {
     val navController = rememberNavController()
     LoginScreen(navController)
+}
+
+fun getUser(user: String, password: String, onSuccessResponse:(Boolean, String, Color) -> Unit) {
+    //val url = "https://www.superheroapi.com/api.php/79c99fda9894cf4017793cdb40721cb6/search/$user"
+    //@Serializable
+    //data class ApiRequest(val usuario: String, val contrasena: String)
+    //if (user.isBlank() && password.isBlank()) return
+    if (user.isBlank()) {
+        onSuccessResponse(false, "Ingrese el usuario", Color(0xFFA7A008))
+    } else if (password.isBlank()) {
+        onSuccessResponse(false, "Ingrese la contraseña", Color(0xFFA7A008))
+    } else {
+        val url = "http://10.31.6.16:8004/api/buscar-usuario?usuario=$user&contrasena=$password"
+        CoroutineScope(Dispatchers.IO).launch {
+            val response = httpClient.get(url).body<ApiResponse>()
+            /*
+            val response = httpClient.post(url) {
+                contentType(ContentType.Application.Json)
+                setBody(ApiRequest(usuario = user, contrasena = password))
+            }.body<ApiResponse>()
+             */
+
+            if (!response.existUser) {
+                onSuccessResponse(false, "Usuario o contraseña incorrecto", Color.Red)
+            } else {
+                onSuccessResponse(true, "" + response.results?.nombreUsuario, Color.Green)
+            }
+        }
+    }
 }
