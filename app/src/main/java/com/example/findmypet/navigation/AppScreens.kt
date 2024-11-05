@@ -8,4 +8,5 @@ sealed class AppScreens(val route: String){
     object FeedScreen: AppScreens("feed_screen")
     object UserRegister: AppScreens("userRegister_screen")
     object PetRegister: AppScreens("petRegister_screen")
+    object ProfileEdit: AppScreens("profileEdit_screen")
 }

@@ -13,6 +13,7 @@ import com.example.findmypet.screens.HomeScreen
 import com.example.findmypet.screens.LoginScreen
 import com.example.findmypet.screens.MainScreen
 import com.example.findmypet.screens.PetRegisterScreen
+import com.example.findmypet.screens.ProfileEdit
 import com.example.findmypet.screens.SplashScreen
 import com.example.findmypet.screens.UserRegisterScreen
 
@@ -40,6 +41,9 @@ fun AppNavigation(){
         }
         composable(route = AppScreens.PetRegister.route){
             PetRegisterScreen(navController)
+        }
+        composable(route = AppScreens.ProfileEdit.route){
+            ProfileEdit(navController)
         }
     }
 }

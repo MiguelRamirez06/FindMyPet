@@ -51,6 +51,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.rememberAsyncImagePainter
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.findmypet.navigation.AppScreens
@@ -59,6 +60,8 @@ import com.example.findmypet.navigation.AppScreens
 @Composable
 fun UserRegisterScreen(navController: NavController) {
     var nameOwner by remember { mutableStateOf("") }
+    var firstLastnameOwner by remember { mutableStateOf("") }
+    var secondLastnameOwner by remember { mutableStateOf("") }
     var emailOwner by remember { mutableStateOf("") }
     var addressOwner by remember { mutableStateOf("") }
     var phoneOwner by remember { mutableStateOf("") }
@@ -147,6 +150,52 @@ fun UserRegisterScreen(navController: NavController) {
                     TextField(
                         value = nameOwner,
                         onValueChange = { nameOwner = it },
+                        placeholder = { Text("Escribe aquí...") },
+                        leadingIcon = { Icon(Icons.Default.AccountBox, contentDescription = "Email Icon") },
+                        singleLine = true,
+                        colors = TextFieldDefaults.textFieldColors(
+                            focusedTextColor = Color.Gray,
+                            unfocusedTextColor = Color.Gray,
+                            containerColor = Color(0xFFE9E8D6),
+                            focusedIndicatorColor = Color(0xFFDCBA43),
+                        ),
+
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp)
+                    )
+                    Text(
+                        text = "Primer apellido",
+                        color = Color.Gray,
+                        fontSize = 14.sp,
+                        modifier = Modifier.padding(bottom = 4.dp)
+                    )
+                    TextField(
+                        value = firstLastnameOwner,
+                        onValueChange = { firstLastnameOwner = it },
+                        placeholder = { Text("Escribe aquí...") },
+                        leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = "Email Icon") },
+                        singleLine = true,
+                        colors = TextFieldDefaults.textFieldColors(
+                            focusedTextColor = Color.Gray,
+                            unfocusedTextColor = Color.Gray,
+                            containerColor = Color(0xFFE9E8D6),
+                            focusedIndicatorColor = Color(0xFFDCBA43),
+                        ),
+
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp)
+                    )
+                    Text(
+                        text = "Segundo apellido",
+                        color = Color.Gray,
+                        fontSize = 14.sp,
+                        modifier = Modifier.padding(bottom = 4.dp)
+                    )
+                    TextField(
+                        value = secondLastnameOwner,
+                        onValueChange = { secondLastnameOwner = it },
                         placeholder = { Text("Escribe aquí...") },
                         leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = "Email Icon") },
                         singleLine = true,
