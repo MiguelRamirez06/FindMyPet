@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
+    alias(libs.plugins.kotlinx.serialization)
 }
 
 android {
@@ -52,6 +53,11 @@ android {
 dependencies {
     implementation("io.coil-kt.coil3:coil-compose:3.0.0-rc02")
     implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation(libs.ktor.client.okhttp)
+    //implementation(libs.ktor.client.darwin)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.negotiation)
+    implementation(libs.kotlin.serialization)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
