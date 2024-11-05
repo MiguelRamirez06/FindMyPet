@@ -251,7 +251,10 @@ fun DrawerContent(navController: NavController, onScreenSelected: (@Composable (
         )
         Spacer(modifier = Modifier.height(40.dp))
         Button(
-            onClick = { navController.navigate(route = AppScreens.MainScreen.route) },
+            onClick = {
+                navController.popBackStack()
+                navController.navigate(route = AppScreens.MainScreen.route)
+            },
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2D2772)),
             modifier = Modifier
                 .fillMaxWidth()

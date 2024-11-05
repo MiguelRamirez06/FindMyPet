@@ -20,9 +20,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,7 +55,10 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.time.delay
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -65,6 +70,8 @@ fun LoginScreen(navController: NavController) {
     var successResponse by remember { mutableStateOf(false) }
     var response by remember { mutableStateOf("") }
     var colorText by remember { mutableStateOf(Color.Gray) }
+
+    val coroutineScope = rememberCoroutineScope()
 
     Box(
         modifier = Modifier
@@ -188,10 +195,15 @@ fun LoginScreen(navController: NavController) {
                 )
                 Button(
                     onClick = {
-                        getUser(email, password) { success, message, color ->
-                            successResponse = success
-                            response = message
-                            colorText = color
+                        coroutineScope.launch {
+                            getUser(email, password) { success, message, color ->
+                                if (!success) {
+                                    response = message
+                                    colorText = color
+                                } else {
+                                    navController.navigate(route = AppScreens.FeedScreen.route)
+                                }
+                            }
                         }
                     },
                     colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
@@ -237,7 +249,7 @@ fun getUser(user: String, password: String, onSuccessResponse:(Boolean, String, 
     } else if (password.isBlank()) {
         onSuccessResponse(false, "Ingrese la contraseña", Color(0xFFA7A008))
     } else {
-        val url = "http://10.31.6.16:8004/api/buscar-usuario?usuario=$user&contrasena=$password"
+        val url = "http://10.31.14.178:8004/api/buscar-usuario?usuario=$user&contrasena=$password"
         CoroutineScope(Dispatchers.IO).launch {
             val response = httpClient.get(url).body<ApiResponse>()
             /*
@@ -248,10 +260,13 @@ fun getUser(user: String, password: String, onSuccessResponse:(Boolean, String, 
              */
 
             if (!response.existUser) {
-                onSuccessResponse(false, "Usuario o contraseña incorrecto", Color.Red)
+                withContext(Dispatchers.Main) {
+                    onSuccessResponse(false, "Usuario o contraseña incorrecto", Color.Red)
+                }
             } else {
-                onSuccessResponse(true, "" + response.results?.nombreUsuario, Color.Green)
-                navController.navigate(route = AppScreens.FeedScreen.route)
+                withContext(Dispatchers.Main) {
+                    onSuccessResponse(true, "" + response.results?.nombreUsuario, Color.Green)
+                }
             }
         }
     }
