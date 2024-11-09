@@ -79,6 +79,10 @@ fun PetRegisterScreen(navController: NavController) {
     val sexOptions = listOf("Macho", "Hembra")
     var petSex by remember { mutableStateOf(sexOptions[0]) }
 
+    val list = listOf("Perro", "Gato", "Otro")
+    var expanded by remember { mutableStateOf(false) }
+    var selectedText by remember { mutableStateOf(list[0]) }
+
     // Launcher para abrir la galería de imágenes
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -162,7 +166,7 @@ fun PetRegisterScreen(navController: NavController) {
                     TextField(
                         value = petName,
                         onValueChange = { petName = it },
-                        placeholder = { Text("Escribe aquí...") },
+                        placeholder = { Text("Ej: Alastor") },
                         leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = "Email Icon") },
                         singleLine = true,
                         colors = TextFieldDefaults.textFieldColors(
@@ -176,7 +180,7 @@ fun PetRegisterScreen(navController: NavController) {
                             .padding(bottom = 14.dp)
                     )
                     Text(
-                        text = "Mascota",
+                        text = "Tipo de mascota",
                         color = Color.Gray,
                         fontSize = 14.sp,
                         modifier = Modifier.padding(bottom = 4.dp)
@@ -184,8 +188,8 @@ fun PetRegisterScreen(navController: NavController) {
                     TextField(
                         value = petType,
                         onValueChange = { petType = it },
-                        placeholder = { Text("Escribe aquí...") },
-                        leadingIcon = { Icon(Icons.Default.Add, contentDescription = "Email Icon") },
+                        placeholder = { Text("Ej: Perro") },
+                        leadingIcon = { Icon(Icons.Default.CheckCircle, contentDescription = "Email Icon") },
                         singleLine = true,
                         colors = TextFieldDefaults.textFieldColors(
                             focusedTextColor = Color.Gray,
@@ -206,7 +210,7 @@ fun PetRegisterScreen(navController: NavController) {
                     TextField(
                         value = petRace,
                         onValueChange = { petRace = it },
-                        placeholder = { Text("Escribe aquí...") },
+                        placeholder = { Text("Ej: Husky") },
                         leadingIcon = { Icon(Icons.Default.CheckCircle, contentDescription = "Email Icon") },
                         singleLine = true,
                         colors = TextFieldDefaults.textFieldColors(
@@ -220,7 +224,7 @@ fun PetRegisterScreen(navController: NavController) {
                             .padding(bottom = 14.dp)
                     )
                     Text(
-                        text = "Edad",
+                        text = "Edad (meses)",
                         color = Color.Gray,
                         fontSize = 14.sp,
                         modifier = Modifier.padding(bottom = 4.dp)
@@ -228,7 +232,7 @@ fun PetRegisterScreen(navController: NavController) {
                     TextField(
                         value = petAge,
                         onValueChange = { petAge = it },
-                        placeholder = { Text("Escribe aquí...") },
+                        placeholder = { Text("Ej: 24") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         leadingIcon = { Icon(Icons.Default.DateRange, contentDescription = "Email Icon") },
                         singleLine = true,
@@ -251,7 +255,7 @@ fun PetRegisterScreen(navController: NavController) {
                     TextField(
                         value = petColor,
                         onValueChange = { petColor = it },
-                        placeholder = { Text("Escribe aquí...") },
+                        placeholder = { Text("Ej: Dorado") },
                         leadingIcon = { Icon(Icons.Default.Info, contentDescription = "Email Icon") },
                         singleLine = true,
                         colors = TextFieldDefaults.textFieldColors(
@@ -270,22 +274,6 @@ fun PetRegisterScreen(navController: NavController) {
                         fontSize = 14.sp,
                         modifier = Modifier.padding(bottom = 4.dp)
                     )
-                    /*TextField(
-                        value = petName,
-                        onValueChange = { petName = it },
-                        placeholder = { Text("Escribe aquí...") },
-                        leadingIcon = { Icon(Icons.Default.Favorite, contentDescription = "Email Icon") },
-                        singleLine = true,
-                        colors = TextFieldDefaults.textFieldColors(
-                            focusedTextColor = Color.Gray,
-                            unfocusedTextColor = Color.Gray,
-                            containerColor = Color(0xFFE9E8D6),
-                            focusedIndicatorColor = Color(0xFFDCBA43),
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 14.dp)
-                    )*/
                     Row(verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         modifier = Modifier.padding(bottom = 16.dp)) {
@@ -342,7 +330,7 @@ fun PetRegisterScreen(navController: NavController) {
                         }
                     }
                     Button(
-                        onClick = { navController.navigate(route = AppScreens.FeedScreen.route) },
+                        onClick = { navController.navigate(route = AppScreens.HomeScreen.route) },
                         colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
                         modifier = Modifier
                             .fillMaxWidth()

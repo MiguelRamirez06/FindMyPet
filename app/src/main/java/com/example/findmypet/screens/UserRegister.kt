@@ -52,6 +52,7 @@ import androidx.navigation.compose.rememberNavController
 import coil3.compose.rememberAsyncImagePainter
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.filled.AccountBox
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.findmypet.navigation.AppScreens
@@ -59,14 +60,14 @@ import com.example.findmypet.navigation.AppScreens
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UserRegisterScreen(navController: NavController) {
-    var nameOwner by remember { mutableStateOf("") }
-    var firstLastnameOwner by remember { mutableStateOf("") }
-    var secondLastnameOwner by remember { mutableStateOf("") }
-    var emailOwner by remember { mutableStateOf("") }
-    var addressOwner by remember { mutableStateOf("") }
-    var phoneOwner by remember { mutableStateOf("") }
-    var passwordOwner by remember { mutableStateOf("") }
-    var imageUri by remember { mutableStateOf<Uri?>(null) }
+    var nameOwner by rememberSaveable { mutableStateOf("") }
+    var firstLastnameOwner by rememberSaveable { mutableStateOf("") }
+    var secondLastnameOwner by rememberSaveable { mutableStateOf("") }
+    var emailOwner by rememberSaveable { mutableStateOf("") }
+    var addressOwner by rememberSaveable { mutableStateOf("") }
+    var phoneOwner by rememberSaveable { mutableStateOf("") }
+    var passwordOwner by rememberSaveable { mutableStateOf("") }
+    var imageUri by rememberSaveable { mutableStateOf<Uri?>(null) }
 
     // Launcher para abrir la galería de imágenes
     val launcher = rememberLauncherForActivityResult(
@@ -131,7 +132,9 @@ fun UserRegisterScreen(navController: NavController) {
                 lineHeight = 54.sp,
                 fontSize = 68.sp,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(top = 10.dp, bottom = 16.dp).align(Alignment.Start)
+                modifier = Modifier
+                    .padding(top = 10.dp, bottom = 16.dp)
+                    .align(Alignment.Start)
             )
             LazyColumn(
                 modifier = Modifier

@@ -163,7 +163,7 @@ fun LoginScreen(navController: NavController) {
                         .padding(bottom = 24.dp)
                 )
                 Button(
-                    onClick = { navController.navigate(route = AppScreens.FeedScreen.route) },
+                    onClick = { navController.navigate(route = AppScreens.HomeScreen.route) },
                     colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
                     modifier = Modifier
                         .fillMaxWidth()

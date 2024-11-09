@@ -1,6 +1,6 @@
 package com.example.findmypet.dataClasses
 
-data class PetData(
+data class LostPetData(
     val iconRes: Int,
     val name: String,
     val ubication: String,
