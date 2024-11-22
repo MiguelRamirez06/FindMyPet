@@ -38,18 +38,40 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.findmypet.R
+import com.example.findmypet.dataClasses.IpData
 import com.example.findmypet.dataClasses.MyPetData
 import com.example.findmypet.navigation.AppScreens
+import com.example.findmypet.network.NetworkUtils.httpClient
+import com.example.findmypet.network.models.ApiResponseMyPets
+import com.example.findmypet.network.models.ApiResposePetType
+import com.example.findmypet.network.models.MyPets
+import com.example.findmypet.network.models.PetType
+import com.example.findmypet.network.models.User
+import io.ktor.client.call.body
+import io.ktor.client.request.get
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 @Composable
-fun Pet(navController: NavController) {
+fun Pet(navController: NavController, user: User) {
     var showDialogEditPet by remember { mutableStateOf(false) }
+    /*
     val petList = remember {
         listOf(
             MyPetData(R.drawable.ic_pet ,"Alastor", "Dorado", "Macho", "25", "Golden Retriever", "Perro"),
             MyPetData(R.drawable.ic_pet ,"Bella", "Negro", "Hembra", "18", "Labrador", "Perro"),
             MyPetData(R.drawable.ic_pet ,"Max", "Blanco", "Macho", "36", "Bulldog", "Perro"),
         )
+    }
+    */
+
+    var petList by remember { mutableStateOf<List<MyPets>>(emptyList()) }
+
+    getPets(user.id) {
+        petList = it
     }
 
     Box(
@@ -64,14 +86,14 @@ fun Pet(navController: NavController) {
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(petList.size) { index ->
-                PetCard(petList[index], navController)
+                PetCard(petList[index], navController, user)
             }
         }
     }
 }
 
 @Composable
-fun PetCard(petInfo: MyPetData, navController: NavController) {
+fun PetCard(petInfo: MyPets, navController: NavController, user: User) {
     Card(
         modifier = Modifier
             .fillMaxHeight()
@@ -96,7 +118,7 @@ fun PetCard(petInfo: MyPetData, navController: NavController) {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = "Nombre", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(text = petInfo.name, fontSize = 18.sp, color = Color.Gray)
+            Text(text = petInfo.nombre, fontSize = 18.sp, color = Color.Gray)
 
             Spacer(modifier = Modifier.height(14.dp))
             Text(text = "Color", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
@@ -104,19 +126,19 @@ fun PetCard(petInfo: MyPetData, navController: NavController) {
 
             Spacer(modifier = Modifier.height(14.dp))
             Text(text = "Sexo", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(text = petInfo.gender, fontSize = 18.sp, color = Color.Gray)
+            Text(text = petInfo.sex.sexo, fontSize = 18.sp, color = Color.Gray)
 
             Spacer(modifier = Modifier.height(14.dp))
             Text(text = "Edad (meses)", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(text = petInfo.age, fontSize = 18.sp, color = Color.Gray)
+            Text(text = petInfo.edad.toString(), fontSize = 18.sp, color = Color.Gray)
 
             Spacer(modifier = Modifier.height(14.dp))
             Text(text = "Raza", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(text = petInfo.breed, fontSize = 18.sp, color = Color.Gray)
+            Text(text = petInfo.race.tipo, fontSize = 18.sp, color = Color.Gray)
 
             Spacer(modifier = Modifier.height(14.dp))
             Text(text = "Tipo", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(text = petInfo.type, fontSize = 18.sp, color = Color.Gray)
+            Text(text = petInfo.race.pet_type.tipo, fontSize = 18.sp, color = Color.Gray)
 
             Spacer(modifier = Modifier.height(18.dp))
             Row(modifier = Modifier
@@ -130,7 +152,12 @@ fun PetCard(petInfo: MyPetData, navController: NavController) {
                     modifier = Modifier
                         .size(70.dp)
                         .padding(bottom = 16.dp)
-                        .clickable { navController.navigate(route = AppScreens.QRScreen.route) },
+                        .clickable {
+                            user?.let {
+                                val userJson = Json.encodeToString(it)
+                                navController.navigate(route = AppScreens.QRScreen.route + "/$userJson/${petInfo.idCrypt}")
+                            }
+                        },
                 )
                 Button(
                     colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
@@ -143,9 +170,22 @@ fun PetCard(petInfo: MyPetData, navController: NavController) {
     }
 }
 
+fun getPets(idUser: Int, onSuccessResponse:(List<MyPets>) -> Unit) {
+    val ip = IpData().ip
+    val url = "http://$ip/api/obtener-mis-mascotas?idUser=$idUser"
+    CoroutineScope(Dispatchers.IO).launch {
+        val response = httpClient.get(url).body<ApiResponseMyPets>()
+        println(response.results)
+        onSuccessResponse(response.results)
+    }
+}
+
+/*
 @Preview(showSystemUi = true)
 @Composable
 fun PetPreview() {
     val navController = rememberNavController()
     Pet(navController = navController)
 }
+
+ */

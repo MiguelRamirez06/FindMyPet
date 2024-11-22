@@ -59,16 +59,17 @@ import androidx.navigation.compose.rememberNavController
 import coil3.compose.rememberAsyncImagePainter
 import com.example.findmypet.R
 import com.example.findmypet.navigation.AppScreens
+import com.example.findmypet.network.models.User
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EditProfile(navController: NavController) {
-    var nameOwner by rememberSaveable { mutableStateOf("") }
-    var firstLastnameOwner by rememberSaveable { mutableStateOf("") }
-    var secondLastnameOwner by rememberSaveable { mutableStateOf("") }
-    var emailOwner by rememberSaveable { mutableStateOf("") }
-    var addressOwner by rememberSaveable { mutableStateOf("") }
-    var phoneOwner by rememberSaveable { mutableStateOf("") }
+fun EditProfile(navController: NavController, user: User) {
+    var nameOwner by rememberSaveable { mutableStateOf(user?.data_person?.nombre) }
+    var firstLastnameOwner by rememberSaveable { mutableStateOf(user?.data_person?.primerApellido) }
+    var secondLastnameOwner by rememberSaveable { mutableStateOf(user?.data_person?.segundoApellido) }
+    var emailOwner by rememberSaveable { mutableStateOf(user?.data_person?.correo) }
+    var addressOwner by rememberSaveable { mutableStateOf(user?.data_person?.domicilio) }
+    var phoneOwner by rememberSaveable { mutableStateOf(user?.data_person?.telefono) }
     var imageUri by remember { mutableStateOf<Uri?>(null) }
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -151,7 +152,7 @@ fun EditProfile(navController: NavController) {
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     TextField(
-                        value = nameOwner,
+                        value = nameOwner ?: "",
                         onValueChange = { nameOwner = it },
                         placeholder = { Text("Escribe aquí...") },
                         leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = "Email Icon") },
@@ -174,7 +175,7 @@ fun EditProfile(navController: NavController) {
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     TextField(
-                        value = firstLastnameOwner,
+                        value = firstLastnameOwner ?: "",
                         onValueChange = { firstLastnameOwner = it },
                         placeholder = { Text("Escribe aquí...") },
                         leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = "Email Icon") },
@@ -197,7 +198,7 @@ fun EditProfile(navController: NavController) {
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     TextField(
-                        value = secondLastnameOwner,
+                        value = secondLastnameOwner ?: "",
                         onValueChange = { secondLastnameOwner = it },
                         placeholder = { Text("Escribe aquí...") },
                         leadingIcon = { Icon(Icons.Default.AccountCircle, contentDescription = "Email Icon") },
@@ -220,7 +221,7 @@ fun EditProfile(navController: NavController) {
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     TextField(
-                        value = emailOwner,
+                        value = emailOwner ?: "",
                         onValueChange = { emailOwner = it },
                         placeholder = { Text("Escribe aquí...") },
                         leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email Icon") },
@@ -242,7 +243,7 @@ fun EditProfile(navController: NavController) {
                         color = Color.Black
                     )
                     TextField(
-                        value = addressOwner,
+                        value = addressOwner ?: "",
                         onValueChange = { addressOwner = it },
                         placeholder = { Text("Escribe aquí...") },
                         leadingIcon = { Icon(Icons.Default.LocationOn, contentDescription = "Email Icon") },
@@ -265,7 +266,7 @@ fun EditProfile(navController: NavController) {
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     TextField(
-                        value = phoneOwner,
+                        value = phoneOwner ?: "",
                         onValueChange = { phoneOwner = it },
                         placeholder = { Text("Escribe aquí...") },
                         leadingIcon = { Icon(Icons.Default.Phone, contentDescription = "Email Icon") },
@@ -310,9 +311,12 @@ fun EditProfile(navController: NavController) {
     }
 }
 
+/*
 @Preview(showSystemUi = true)
 @Composable
 fun EditProfileScreenPreview() {
     val navController = rememberNavController()
-    EditProfile(navController = navController)
+    EditProfile(navController = navController, null)
 }
+
+ */

@@ -33,9 +33,12 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.findmypet.R
 import com.example.findmypet.navigation.AppScreens
+import com.example.findmypet.network.models.User
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 @Composable
-fun Profile(navController: NavController){
+fun Profile(navController: NavController, user: User){
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -99,7 +102,7 @@ fun Profile(navController: NavController){
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Miguel Ángel Ramírez Mejía",
+                    text = "${user?.data_person?.nombre + ' ' + user?.data_person?.primerApellido + ' ' + user?.data_person?.segundoApellido}",
                     fontSize = 18.sp,
                     color = Color.Gray
                 )
@@ -114,7 +117,7 @@ fun Profile(navController: NavController){
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "miguelramirezm61@gmail.com",
+                    text = "${user?.data_person?.correo}",
                     fontSize = 18.sp,
                     color = Color.Gray
                 )
@@ -129,7 +132,7 @@ fun Profile(navController: NavController){
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Priv. Vasco de Quiroga #203",
+                    text = "${user?.data_person?.domicilio}",
                     fontSize = 18.sp,
                     color = Color.Gray
                 )
@@ -144,7 +147,7 @@ fun Profile(navController: NavController){
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "438 133 6513",
+                    text = "${user?.data_person?.telefono}",
                     fontSize = 18.sp,
                     color = Color.Gray
                 )
@@ -157,14 +160,17 @@ fun Profile(navController: NavController){
                 ) {
                     Button(
                         colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
-                        onClick = { navController.navigate(route = AppScreens.PetScreen.route) }
+                        onClick = {
+                            val usuarioJson = Json.encodeToString(user)
+                            navController.navigate(route = AppScreens.PetScreen.route + "/${usuarioJson}")
+                        }
                     ) {
                         Text("Mascota(s)", color = Color.White, modifier = Modifier.padding(6.dp))
                     }
 
                     Button(
                         colors = ButtonDefaults.buttonColors(Color(0xFF2D2772)),
-                        onClick = { navController.navigate(route = AppScreens.EditProfile.route) },
+                        onClick = { navController.navigate(route = AppScreens.EditProfile.route  + "/${user}") },
                     ) {
                         Text("Editar", color = Color.White, modifier = Modifier.padding(6.dp))
                     }

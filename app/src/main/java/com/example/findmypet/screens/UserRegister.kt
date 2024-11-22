@@ -3,8 +3,10 @@ package com.example.findmypet.screens
 import androidx.compose.foundation.Canvas
 import com.example.findmypet.R
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Environment
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -54,8 +56,37 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
+import com.example.findmypet.dataClasses.IpData
 import com.example.findmypet.navigation.AppScreens
+import com.example.findmypet.network.NetworkUtils.httpClient
+import com.example.findmypet.network.models.ApiResponse
+import io.ktor.client.call.body
+import io.ktor.client.request.forms.MultiPartFormDataContent
+import io.ktor.client.request.forms.append
+import io.ktor.client.request.forms.formData
+import io.ktor.client.request.forms.submitFormWithBinaryData
+import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import io.ktor.client.statement.readText
+import io.ktor.client.statement.request
+import io.ktor.http.ContentType
+import io.ktor.http.Headers
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.util.InternalAPI
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.core.content.ContextCompat
+import io.ktor.client.HttpClient
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,6 +99,14 @@ fun UserRegisterScreen(navController: NavController) {
     var phoneOwner by rememberSaveable { mutableStateOf("") }
     var passwordOwner by rememberSaveable { mutableStateOf("") }
     var imageUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+
+    var isIncorrectName by rememberSaveable { mutableStateOf(false) }
+    var isIncorrectLastName by rememberSaveable { mutableStateOf(false) }
+    var isIncorrectEmail by rememberSaveable { mutableStateOf(false) }
+    var isIncorrectPhone by rememberSaveable { mutableStateOf(false) }
+    var isIncorrectPassword by rememberSaveable { mutableStateOf(false) }
 
     // Launcher para abrir la galería de imágenes
     val launcher = rememberLauncherForActivityResult(
@@ -167,6 +206,14 @@ fun UserRegisterScreen(navController: NavController) {
                             .fillMaxWidth()
                             .padding(bottom = 16.dp)
                     )
+                    if (isIncorrectName) {
+                        Text(
+                            text = "Ingrese el nombre del dueño",
+                            color = Color.Red,
+                            fontSize = 16.sp,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
                     Text(
                         text = "Primer apellido",
                         color = Color.Gray,
@@ -190,6 +237,14 @@ fun UserRegisterScreen(navController: NavController) {
                             .fillMaxWidth()
                             .padding(bottom = 16.dp)
                     )
+                    if (isIncorrectLastName) {
+                        Text(
+                            text = "Ingrese el primer apellido del dueño",
+                            color = Color.Red,
+                            fontSize = 16.sp,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
                     Text(
                         text = "Segundo apellido",
                         color = Color.Gray,
@@ -236,6 +291,14 @@ fun UserRegisterScreen(navController: NavController) {
                             .fillMaxWidth()
                             .padding(bottom = 16.dp)
                     )
+                    if (isIncorrectEmail) {
+                        Text(
+                            text = "Ingrese el correo electrónico",
+                            color = Color.Red,
+                            fontSize = 16.sp,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
                     Text(
                         text = "Domicilio",
                         color = Color.Gray,
@@ -282,6 +345,14 @@ fun UserRegisterScreen(navController: NavController) {
                             .fillMaxWidth()
                             .padding(bottom = 16.dp)
                     )
+                    if (isIncorrectPhone) {
+                        Text(
+                            text = "Ingrese el número de telefono",
+                            color = Color.Red,
+                            fontSize = 16.sp,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
                     Text(
                         text = "Contraseña",
                         color = Color.Gray,
@@ -305,8 +376,71 @@ fun UserRegisterScreen(navController: NavController) {
                             .fillMaxWidth()
                             .padding(bottom = 24.dp),
                     )
+                    if (isIncorrectPassword) {
+                        Text(
+                            text = "Ingrese una contraseña",
+                            color = Color.Red,
+                            fontSize = 16.sp,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            isIncorrectName = false
+                            isIncorrectLastName = false
+                            isIncorrectEmail = false
+                            isIncorrectPhone = false
+                            isIncorrectPassword = false
 
-                    Text(
+                            if (nameOwner.isBlank()) {
+                                isIncorrectName = true
+                            }
+                            if (firstLastnameOwner.isBlank()) {
+                                isIncorrectLastName = true
+                            }
+                            if (emailOwner.isBlank()) {
+                                isIncorrectEmail = true
+                            }
+                            if (phoneOwner.isBlank()) {
+                                isIncorrectPhone = true
+                            }
+                            if (passwordOwner.isBlank()) {
+                                isIncorrectPassword = true
+                            }
+                            if (!nameOwner.isBlank() && !firstLastnameOwner.isBlank() && !emailOwner.isBlank() && !phoneOwner.isBlank() && !passwordOwner.isBlank()) {
+                                navController.navigate(route = AppScreens.PetRegister.route + "/$nameOwner/$firstLastnameOwner/$secondLastnameOwner/$emailOwner/$addressOwner/$phoneOwner/$passwordOwner")
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp)
+                    ) {
+                        Text("SIGUIENTE", color = Color.White)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+fun UserRegisterScreenPreview() {
+    val navController = rememberNavController()
+    UserRegisterScreen(navController)
+}
+
+/*
+Text(
                         text = "Foto de perfil",
                         color = Color.Gray,
                         fontSize = 14.sp,
@@ -343,32 +477,4 @@ fun UserRegisterScreen(navController: NavController) {
                             )
                         }
                     }
-                    Button(
-                        onClick = { navController.navigate(route = AppScreens.PetRegister.route) },
-                        colors = ButtonDefaults.buttonColors(Color(0xFFDCBA43)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp)
-                    ) {
-                        Text("SIGUIENTE", color = Color.White)
-                    }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 16.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Preview(showSystemUi = true)
-@Composable
-fun UserRegisterScreenPreview() {
-    val navController = rememberNavController()
-    UserRegisterScreen(navController)
-}
+ */

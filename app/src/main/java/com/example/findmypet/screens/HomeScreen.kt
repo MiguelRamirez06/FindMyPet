@@ -84,22 +84,26 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.rememberAsyncImagePainter
 import com.example.findmypet.navigation.AppScreens
+import com.example.findmypet.network.models.User
 import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun HomeScreen(modifier: Modifier, navController: NavController) {
+fun HomeScreen(modifier: Modifier, navController: NavController, user: User) {
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
     val scope = rememberCoroutineScope()
-    var selectedScreen: @Composable () -> Unit by remember { mutableStateOf({ ScreenContent(Modifier.fillMaxSize(), navController) }) }
+    var selectedScreen: @Composable () -> Unit by remember { mutableStateOf({ ScreenContent(Modifier.fillMaxSize(), navController, user) }) }
 
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
                 DrawerContent(navController,
+                    user,
                     onScreenSelected = {
                             screen ->
                         selectedScreen = screen
@@ -129,7 +133,7 @@ fun HomeScreen(modifier: Modifier, navController: NavController) {
 }
 
 @Composable
-fun DrawerContent(navController: NavController, onScreenSelected: (@Composable () -> Unit) -> Unit) {
+fun DrawerContent(navController: NavController, user: User, onScreenSelected: (@Composable () -> Unit) -> Unit) {
     Column(modifier = Modifier
         .width(250.dp)
         .fillMaxHeight()
@@ -168,7 +172,7 @@ fun DrawerContent(navController: NavController, onScreenSelected: (@Composable (
                 unselectedContainerColor = Color(0xFFA59EF8)
             ),
             onClick = {
-                onScreenSelected { ScreenContent(Modifier.fillMaxSize(), navController) }
+                onScreenSelected { ScreenContent(Modifier.fillMaxSize(), navController, user) }
             }
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -195,7 +199,7 @@ fun DrawerContent(navController: NavController, onScreenSelected: (@Composable (
                 unselectedContainerColor = Color(0xFFA59EF8)
             ),
             onClick = {
-                onScreenSelected { Profile(navController) }
+                onScreenSelected { Profile(navController, user) }
             }
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -311,23 +315,24 @@ fun TopBar(navController: NavController,
 ////////////////// SCREENS //////////////////
 
 @Composable
-fun ScreenContent(modifier: Modifier = Modifier, navController: NavController) {
-    PostsScreen(navController = navController)
+fun ScreenContent(modifier: Modifier = Modifier, navController: NavController, user: User) {
+    PostsScreen(navController = navController, user = user)
 }
 
 @Composable
-fun EditProfileScreen(navController: NavController){
+fun EditProfileScreen(navController: NavController, user: User){
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
     val scope = rememberCoroutineScope()
-    var selectedScreen: @Composable () -> Unit by remember { mutableStateOf({ EditProfile(navController) }) }
+    var selectedScreen: @Composable () -> Unit by remember { mutableStateOf({ EditProfile(navController, user) }) }
 
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
                 DrawerContent(navController,
+                    user,
                     onScreenSelected = {
                             screen ->
                         selectedScreen = screen
@@ -357,18 +362,19 @@ fun EditProfileScreen(navController: NavController){
 }
 
 @Composable
-fun PetScreen(navController: NavController){
+fun PetScreen(navController: NavController, user: User){
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
     val scope = rememberCoroutineScope()
-    var selectedScreen: @Composable () -> Unit by remember { mutableStateOf({ Pet(navController) }) }
+    var selectedScreen: @Composable () -> Unit by remember { mutableStateOf({ Pet(navController, user) }) }
 
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
                 DrawerContent(navController,
+                    user,
                     onScreenSelected = {
                             screen ->
                         selectedScreen = screen
@@ -398,7 +404,7 @@ fun PetScreen(navController: NavController){
 }
 
 @Composable
-fun EditPetScreen(navController: NavController){
+fun EditPetScreen(navController: NavController, user: User){
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
@@ -410,6 +416,7 @@ fun EditPetScreen(navController: NavController){
         drawerContent = {
             ModalDrawerSheet {
                 DrawerContent(navController,
+                    user,
                     onScreenSelected = {
                             screen ->
                         selectedScreen = screen
@@ -439,7 +446,7 @@ fun EditPetScreen(navController: NavController){
 }
 
 @Composable
-fun AddPetScreen(navController: NavController){
+fun AddPetScreen(navController: NavController, user: User){
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
@@ -451,6 +458,7 @@ fun AddPetScreen(navController: NavController){
         drawerContent = {
             ModalDrawerSheet {
                 DrawerContent(navController,
+                    user,
                     onScreenSelected = {
                             screen ->
                         selectedScreen = screen
@@ -480,7 +488,7 @@ fun AddPetScreen(navController: NavController){
 }
 
 @Composable
-fun QRScreen(navController: NavController){
+fun QRScreen(navController: NavController, user: User, idCrypt: String){
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
@@ -492,6 +500,7 @@ fun QRScreen(navController: NavController){
         drawerContent = {
             ModalDrawerSheet {
                 DrawerContent(navController,
+                    user,
                     onScreenSelected = {
                             screen ->
                         selectedScreen = screen
@@ -520,16 +529,20 @@ fun QRScreen(navController: NavController){
     }
 }
 
+/*
 @Preview(showSystemUi = true)
 @Composable
 fun HomeScreenPreview() {
     val navController = rememberNavController()
-    HomeScreen(modifier = Modifier.fillMaxSize(), navController = navController)
+    val user = User
+    HomeScreen(modifier = Modifier.fillMaxSize(), navController = navController, user)
 }
 
 @Preview(showSystemUi = true)
 @Composable
 fun DrawerContentPreview() {
     val navController = rememberNavController()
-    DrawerContent(navController ,{ })
+    val user = User
+    DrawerContent(navController, user ,{ })
 }
+*/

@@ -10,9 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -20,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,37 +32,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.findmypet.dataClasses.IpData
 import com.example.findmypet.navigation.AppScreens
 import com.example.findmypet.network.NetworkUtils.httpClient
 import com.example.findmypet.network.models.ApiResponse
 import com.example.findmypet.network.models.User
 import io.ktor.client.call.body
 import io.ktor.client.request.get
-import io.ktor.client.request.post
-import io.ktor.client.request.setBody
-import io.ktor.client.statement.bodyAsText
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.time.delay
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(navController: NavController) {
-    var email by remember { mutableStateOf("jairo.axel.jaga@gmail.com") }
-    var password by remember { mutableStateOf("12345") }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
     var userList by remember { mutableStateOf<List<User>>(emptyList()) }
     var successResponse by remember { mutableStateOf(false) }
     var response by remember { mutableStateOf("") }
@@ -196,12 +187,15 @@ fun LoginScreen(navController: NavController) {
                 Button(
                     onClick = {
                         coroutineScope.launch {
-                            getUser(email, password) { success, message, color ->
+                            getUser(email, password) { success, message, color, user ->
                                 if (!success) {
                                     response = message
                                     colorText = color
                                 } else {
-                                    navController.navigate(route = AppScreens.FeedScreen.route)
+                                    user?.let {
+                                        val usuarioJson = Json.encodeToString(it)
+                                        navController.navigate(route = AppScreens.HomeScreen.route + "/$usuarioJson")
+                                    }
                                 }
                             }
                         }
@@ -239,34 +233,48 @@ fun LoginScreenPreview() {
     LoginScreen(navController)
 }
 
-fun getUser(user: String, password: String, onSuccessResponse:(Boolean, String, Color) -> Unit) {
+suspend fun getUser(user: String, password: String, onSuccessResponse:(Boolean, String, Color, User?) -> Unit) {
     //val url = "https://www.superheroapi.com/api.php/79c99fda9894cf4017793cdb40721cb6/search/$user"
     //@Serializable
     //data class ApiRequest(val usuario: String, val contrasena: String)
     //if (user.isBlank() && password.isBlank()) return
+    val ip = IpData().ip
     if (user.isBlank()) {
-        onSuccessResponse(false, "Ingrese el usuario", Color(0xFFA7A008))
+        onSuccessResponse(false, "Ingrese el usuario", Color(0xFFA7A008), null)
     } else if (password.isBlank()) {
-        onSuccessResponse(false, "Ingrese la contraseña", Color(0xFFA7A008))
+        onSuccessResponse(false, "Ingrese la contraseña", Color(0xFFA7A008), null)
     } else {
-        val url = "http://10.31.14.178:8004/api/buscar-usuario?usuario=$user&contrasena=$password"
-        CoroutineScope(Dispatchers.IO).launch {
-            val response = httpClient.get(url).body<ApiResponse>()
-            /*
-            val response = httpClient.post(url) {
-                contentType(ContentType.Application.Json)
-                setBody(ApiRequest(usuario = user, contrasena = password))
-            }.body<ApiResponse>()
-             */
+        val url = "http://$ip/api/buscar-usuario?usuario=$user&contrasena=$password"
+        try {
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
+                    val response = httpClient.get(url).body<ApiResponse>()
+                    /*
+                    val response = httpClient.post(url) {
+                        contentType(ContentType.Application.Json)
+                        setBody(ApiRequest(usuario = user, contrasena = password))
+                    }.body<ApiResponse>()
+                     */
 
-            if (!response.existUser) {
-                withContext(Dispatchers.Main) {
-                    onSuccessResponse(false, "Usuario o contraseña incorrecto", Color.Red)
+                    if (!response.existUser) {
+                        withContext(Dispatchers.Main) {
+                            onSuccessResponse(false, "Usuario o contraseña incorrecto", Color.Red, null)
+                        }
+                    } else {
+                        withContext(Dispatchers.Main) {
+                            onSuccessResponse(true, "" + response.results?.nombreUsuario, Color.Green, response.results)
+                        }
+                    }
+
+                } catch (ex: Exception) {
+                    withContext(Dispatchers.Main) {
+                        onSuccessResponse(false, "La conexión ha fallado, intente de nuevo", Color.Blue, null)
+                    }
                 }
-            } else {
-                withContext(Dispatchers.Main) {
-                    onSuccessResponse(true, "" + response.results?.nombreUsuario, Color.Green)
-                }
+            }
+        } catch (ex: Exception) {
+            withContext(Dispatchers.Main) {
+                onSuccessResponse(false, "La conexión ha fallado, intente de nuevo", Color.Blue, null)
             }
         }
     }

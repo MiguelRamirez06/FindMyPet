@@ -7,6 +7,6 @@ data class User (
     val id:Int,
     val idPersona:Int,
     val usuario:String,
-    val contrasena:String,
-    val nombreUsuario:String,
+    val nombreUsuario:String?,
+    val data_person:Person
 )
