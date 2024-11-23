@@ -128,11 +128,12 @@ fun AppNavigation(){
             val user = Json.decodeFromString<User>(userJson)
             AddPetScreen(navController, user)
         }
-        composable(route = AppScreens.QRScreen.route + "/{user}/{idCrypt}", arguments = listOf(navArgument(name = "user") { type = NavType.StringType })){ backStackEntry ->
+        composable(route = AppScreens.QRScreen.route + "/{user}/{idCrypt}/{petName}", arguments = listOf(navArgument(name = "user") { type = NavType.StringType })){ backStackEntry ->
             val userJson = backStackEntry.arguments?.getString("user") ?: ""
             val idCrypt = backStackEntry.arguments?.getString("idCrypt") ?: ""
+            val petName = backStackEntry.arguments?.getString("petName") ?: ""
             val user = Json.decodeFromString<User>(userJson)
-            QRScreen(navController, user, idCrypt)
+            QRScreen(navController, user, idCrypt, petName)
         }
         composable(route = AppScreens.MyPostsScreen.route) {
             MyPostsScreen(navController)

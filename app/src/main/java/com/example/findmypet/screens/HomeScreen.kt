@@ -488,12 +488,12 @@ fun AddPetScreen(navController: NavController, user: User){
 }
 
 @Composable
-fun QRScreen(navController: NavController, user: User, idCrypt: String){
+fun QRScreen(navController: NavController, user: User, idCrypt: String, petName: String){
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
     val scope = rememberCoroutineScope()
-    var selectedScreen: @Composable () -> Unit by remember { mutableStateOf({ QR(navController) }) }
+    var selectedScreen: @Composable () -> Unit by remember { mutableStateOf({ QR(navController, idCrypt, petName) }) }
 
     ModalNavigationDrawer(
         drawerState = drawerState,

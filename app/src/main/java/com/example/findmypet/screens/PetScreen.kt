@@ -155,7 +155,7 @@ fun PetCard(petInfo: MyPets, navController: NavController, user: User) {
                         .clickable {
                             user?.let {
                                 val userJson = Json.encodeToString(it)
-                                navController.navigate(route = AppScreens.QRScreen.route + "/$userJson/${petInfo.idCrypt}")
+                                navController.navigate(route = AppScreens.QRScreen.route + "/$userJson/${petInfo.idCrypt}/${petInfo.nombre}")
                             }
                         },
                 )
